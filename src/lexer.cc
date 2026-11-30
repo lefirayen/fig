@@ -13,15 +13,15 @@ namespace fig {
         std::vector<Token> out;
 
         for (;;) {
-            
+
             skipSpaceAndComments();
             if (i_ >= s_.size()) break;
             char c = s_[i_];
 
             if (std::isdigit(static_cast<unsigned char>(c))) {
                 std::size_t start = i_;
-                
-                while (i_ < s_.size() && std::isdigit(static_cast<unsigned char>(s_[i_]))) 
+
+                while (i_ < s_.size() && std::isdigit(static_cast<unsigned char>(s_[i_])))
                     i_++;
 
                 out.push_back({
@@ -32,7 +32,8 @@ namespace fig {
 
             } else if (std::isalpha(static_cast<unsigned char>(c)) || c == '_') {
                 std::size_t start = i_;
-                while (i_ < s_.size() && (std::isalnum(static_cast<unsigned char>(s_[i_]) || s_[i_] == '_')))
+                while (i_ < s_.size() &&
+                       (std::isalnum(static_cast<unsigned char>(s_[i_])) || s_[i_] == '_'))
                     i_++;
 
                 std::string word = s_.substr(start, i_ - start);
@@ -42,12 +43,12 @@ namespace fig {
 
             } else if (c == '=') { out.push_back({ Tok::Assign, "=", line_}); i_++; }
               else if (c == '(') { out.push_back({ Tok::LParen, "(", line_}); i_++; }
-              else if (c == ')') { out.push_back({ Tok::LParen, "(", line_}); i_++; }
-              else if (c == '-') { out.push_back({ Tok::LParen, "(", line_}); i_++; }
+              else if (c == ')') { out.push_back({ Tok::RParen, ")", line_}); i_++; }
+              else if (c == '-') { out.push_back({ Tok::Minus,  "-", line_}); i_++; }
               else throw FigError(std::string("unexpected character '") + c + "'", line_);
-        }      
+        }
         out.push_back({Tok::Eof, "", line_});
-        return out;  
+        return out;
     }
 
     void Lexer::skipSpaceAndComments() {

@@ -4,11 +4,25 @@
 #include <string>
 #include <utility>
 #include <regex>
+#include <filesystem>
 
 #include "fig/interpreter.h"
 #include "fig/parser.h"
 #include "fig/lexer.h"
 #include "fig/error.h"
+
+constexpr const char* fExt = ".fig";
+
+bool hasExtension(const std::string& filename, const std::string& ext) {
+    std::string actual = std::filesystem::path(filename).extension().string();
+    if (actual.size() != ext.size()) return false;
+    for (std::size_t i = 0; i < ext.size(); i++) {
+        if (std::tolower(static_cast<unsigned char>(actual[i])) !=
+            std::tolower(static_cast<unsigned char>(ext[i])))
+            return false;
+    }
+    return true;
+}
 
 bool validFileExtension(std::string filename, std::string ext) {
 
@@ -23,13 +37,13 @@ bool validFileExtension(std::string filename, std::string ext) {
 
 int main(int argc, char *argv[], char *envp[]) {
     if (argc != 2) {
-        std::cerr << "usage: fig <filename.fig>";
+        std::cerr << "usage: fig <filename " << fExt << ">";
         return EXIT_FAILURE;
     }   
 
     std::string path = argv[1];
-    if (path.size() < 4 || !validFileExtension(path, ".fig")) {
-        std::cerr << "error: source files must have the .fig extension\n";
+    if (path.size() < 4 || !validFileExtension(path, fExt)) {
+        std::cerr << "error: source files must have the " << fExt << " extension\n";
         return EXIT_FAILURE;
     }
 
