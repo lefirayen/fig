@@ -1,0 +1,6 @@
+local x1 = 21
+local x2 = 35
+
+local deltaX = x2 - x1
+
+print(deltaX)
